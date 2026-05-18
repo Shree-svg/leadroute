@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --cyan:    #00f2ff;
+  --amber:   #ffb300;
+  --red:     #ff1744;
+  --green:   #00ff88;
+  --surface: #0d1321;
+  --bg:      #050b18;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(0,242,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,242,255,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: #dce2f5;
+  font-family: "Inter", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #070e1b; }
+::-webkit-scrollbar-thumb { background: #3a494b; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+.scanline {
+  width: 100%; height: 2px;
+  background: var(--cyan);
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  box-shadow: 0 0 10px var(--cyan), 0 0 30px var(--cyan);
+  animation: scan 6s linear infinite;
+  pointer-events: none; opacity: 0.35;
+}
+@keyframes scan { 0% { top: -2%; } 100% { top: 102%; } }
+
+.glitch { position: relative; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: transparent; pointer-events: none;
+}
+.glitch::before { left: 2px;  text-shadow: -1px 0 #ff0040; animation: ga 2s infinite linear alternate-reverse; }
+.glitch::after  { left: -2px; text-shadow: -1px 0 #0040ff; animation: ga 3s infinite linear alternate-reverse; }
+@keyframes ga {
+  0%  { clip-path: inset(20px 0 70px 0); }
+  25% { clip-path: inset(60px 0 10px 0); }
+  50% { clip-path: inset(5px  0 85px 0); }
+  75% { clip-path: inset(80px 0 15px 0); }
+  100%{ clip-path: inset(35px 0 50px 0); }
+}
+
+.glass-panel {
+  background: rgba(13,19,33,0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: border-color .25s, box-shadow .25s;
+  position: relative; overflow: hidden;
+}
+.glass-panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,242,255,0.08) 0%, transparent 60%);
+  opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 0;
+}
+.glass-panel:hover { border-color: rgba(0,242,255,0.45); box-shadow: 0 0 20px rgba(0,242,255,0.12); }
+.glass-panel:hover::before { opacity: 1; }
+.glass-panel > * { position: relative; z-index: 1; }
+
+.glow-orb-green {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green), 0 0 16px var(--green);
+  animation: orb-pulse 1.5s ease-in-out infinite alternate;
+  display: inline-block; flex-shrink: 0;
+}
+@keyframes orb-pulse {
+  from { box-shadow: 0 0 4px var(--green), 0 0 8px var(--green); transform: scale(.9); }
+  to   { box-shadow: 0 0 14px var(--green), 0 0 28px var(--green), 0 0 50px var(--green); transform: scale(1.1); }
+}
+
+.neon-border-cyan  { border-color: var(--cyan);  animation: hum-cyan  2s ease-in-out infinite alternate; }
+.neon-border-amber { border-color: var(--amber); animation: hum-amber 2s ease-in-out infinite alternate; }
+.neon-border-red   { border-color: var(--red);   animation: hum-red   2s ease-in-out infinite alternate; }
+@keyframes hum-cyan  { from{box-shadow:0 0 6px var(--cyan),inset 0 0 6px rgba(0,242,255,.15)}  to{box-shadow:0 0 22px var(--cyan),inset 0 0 22px rgba(0,242,255,.25)} }
+@keyframes hum-amber { from{box-shadow:0 0 6px var(--amber),inset 0 0 6px rgba(255,179,0,.15)} to{box-shadow:0 0 22px var(--amber),inset 0 0 22px rgba(255,179,0,.25)} }
+@keyframes hum-red   { from{box-shadow:0 0 6px var(--red),inset 0 0 6px rgba(255,23,68,.15)}   to{box-shadow:0 0 22px var(--red),inset 0 0 22px rgba(255,23,68,.25)} }
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  border-radius: 0;
+  color: #e1fdff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  padding: 8px 4px;
+  width: 100%;
+  outline: none;
+  transition: border-color .2s;
+}
+.terminal-input::placeholder { color: #849495; }
+.terminal-input:focus { border-color: var(--cyan); }
+.terminal-input option { background: var(--surface); color: #dce2f5; }
+
+.crt::before {
+  content: " "; display: block;
+  position: absolute; inset: 0;
+  background: linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.2) 50%),
+              linear-gradient(90deg,rgba(255,0,0,.04),rgba(0,255,0,.02),rgba(0,0,255,.04));
+  background-size: 100% 2px, 3px 100%;
+  z-index: 2; pointer-events: none;
+}
+
+.terminal-scroll::-webkit-scrollbar { width: 6px; }
+.terminal-scroll::-webkit-scrollbar-track { background: rgba(0,255,0,.08); }
+.terminal-scroll::-webkit-scrollbar-thumb { background: rgba(0,255,136,.5); border-radius: 3px; }
+
+@keyframes shake {
+  10%,90% { transform: translate3d(-1px,0,0); }
+  20%,80% { transform: translate3d(2px,0,0); }
+  30%,50%,70% { transform: translate3d(-3px,0,0); }
+  40%,60% { transform: translate3d(3px,0,0); }
+}
+.hover-shake:hover { animation: shake .5s cubic-bezier(.36,.07,.19,.97) both infinite; }
+
+@keyframes fadeInUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+.fade-in   { animation: fadeInUp .4s ease-out both; }
+.fade-in-1 { animation: fadeInUp .4s ease-out .1s both; }
+.fade-in-2 { animation: fadeInUp .4s ease-out .2s both; }
+.fade-in-3 { animation: fadeInUp .4s ease-out .3s both; }
+
+.prog-track { background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+.prog-fill  { height: 100%; border-radius: 2px; box-shadow: 0 0 8px var(--cyan); transition: width .6s ease; }
+
+/* NAV HEIGHT TOKEN — single source of truth */
+:root { --nav-h: 64px; }
+
+nav.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  z-index: 50;
+}
+
+/* Every page gets this padding so content clears the navbar */
+main.page {
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+}

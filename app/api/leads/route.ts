@@ -3,16 +3,19 @@ import { prisma } from "@/lib/prisma";
 import { assignLeadToProviders } from "@/lib/allocation";
 import { emitLeadUpdate } from "@/lib/events";
 import { z } from "zod";
+import { rateLimited, tooManyRequests } from "@/lib/security";
 
 const schema = z.object({
-  name: z.string().min(1),
-  phone: z.string().min(1),
-  city: z.string().min(1),
+  name: z.string().trim().min(1).max(100),
+  phone: z.string().trim().min(5).max(20).regex(/^[+0-9][0-9\s-]*$/, "Invalid phone number"),
+  city: z.string().trim().min(1).max(100),
   serviceId: z.coerce.number().int().min(1),
-  description: z.string().min(1),
+  description: z.string().trim().min(1).max(1000),
 });
 
 export async function POST(req: NextRequest) {
+  // Public form endpoint: blunt spam/quota-exhaustion (see lib/security).
+  if (rateLimited(req, "leads", 10, 60_000)) return tooManyRequests();
   try {
     const body = await req.json();
     const data = schema.parse(body);

@@ -42,34 +42,27 @@ export default function RequestServicePage() {
     <div
       className="min-h-screen flex items-center justify-center p-6 relative"
       style={{
-        background: "linear-gradient(to bottom, #050b18, #0d1321)",
+        background: "#f4f5f0",
       }}
     >
-      {/* Aurora blobs */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(0,242,255,0.05) 0%, transparent 60%)" }} />
-        <div className="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full"
-          style={{ background: "radial-gradient(circle, rgba(116,33,248,0.05) 0%, transparent 60%)" }} />
-      </div>
 
-      <div className="glass-panel w-full max-w-2xl rounded-xl p-10 shadow-[0_0_40px_rgba(0,242,255,0.06)] fade-in relative z-10">
+      <div className="glass-panel w-full max-w-2xl rounded-xl p-10 fade-in relative z-10">
 
         {/* Header */}
-        <div className="text-center border-b border-white/10 pb-6 mb-8">
-          <h1 className="text-4xl font-black uppercase tracking-tight text-[#00f2ff] mb-1"
+        <div className="text-center border-b border-[#d6d9ce] pb-6 mb-8">
+          <h1 className="text-4xl font-extrabold tracking-tight text-[#23281f] mb-1"
             style={{ fontFamily: "Inter, sans-serif" }}>
-            DEPLOY REQUEST
+            Request a service
           </h1>
-          <p className="text-[#b9cacb] font-mono text-sm">Initialize new service protocol sequence.</p>
+          <p className="text-[#5c6656] font-mono text-sm">Tell us what you need. Three providers will be assigned to your enquiry.</p>
         </div>
 
         {/* Status banner */}
         {status.type && (
           <div className={`mb-6 px-4 py-3 rounded border font-mono text-sm fade-in ${
             status.type === "success"
-              ? "bg-[#00ff88]/10 border-[#00ff88]/40 text-[#00ff88]"
-              : "bg-[#ff1744]/10 border-[#ff1744]/40 text-[#ff1744]"
+              ? "bg-[#2e7d4f]/10 border-[#2e7d4f]/40 text-[#2e7d4f]"
+              : "bg-[#b3261e]/10 border-[#b3261e]/40 text-[#b3261e]"
           }`}>
             <span className="mr-2">{status.type === "success" ? "✓" : "✗"}</span>
             {status.message}
@@ -79,13 +72,13 @@ export default function RequestServicePage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-6 font-mono text-sm">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[#b9cacb] text-xs tracking-widest uppercase">Operator ID (Name)</label>
+              <label className="text-[#5c6656] text-xs tracking-widest uppercase">Operator ID (Name)</label>
               <input type="text" required value={form.name}
                 onChange={e => setForm({ ...form, name: e.target.value })}
                 className="terminal-input" placeholder="_" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[#b9cacb] text-xs tracking-widest uppercase">Comms Link (Phone)</label>
+              <label className="text-[#5c6656] text-xs tracking-widest uppercase">Comms Link (Phone)</label>
               <input type="tel" required value={form.phone}
                 onChange={e => setForm({ ...form, phone: e.target.value })}
                 className="terminal-input" placeholder="+_" />
@@ -94,13 +87,13 @@ export default function RequestServicePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="flex flex-col gap-1.5">
-              <label className="text-[#b9cacb] text-xs tracking-widest uppercase">Sector (City)</label>
+              <label className="text-[#5c6656] text-xs tracking-widest uppercase">Sector (City)</label>
               <input type="text" required value={form.city}
                 onChange={e => setForm({ ...form, city: e.target.value })}
                 className="terminal-input" placeholder="_" />
             </div>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[#b9cacb] text-xs tracking-widest uppercase">Protocol Type</label>
+              <label className="text-[#5c6656] text-xs tracking-widest uppercase">Protocol Type</label>
               <select required value={form.serviceId}
                 onChange={e => setForm({ ...form, serviceId: e.target.value })}
                 className="terminal-input appearance-none cursor-pointer bg-transparent">
@@ -113,7 +106,7 @@ export default function RequestServicePage() {
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label className="text-[#b9cacb] text-xs tracking-widest uppercase">Mission Parameters (Description)</label>
+            <label className="text-[#5c6656] text-xs tracking-widest uppercase">Mission Parameters (Description)</label>
             <textarea required rows={4} value={form.description}
               onChange={e => setForm({ ...form, description: e.target.value })}
               className="terminal-input resize-none" placeholder="Enter logic parameters here..._" />
@@ -121,9 +114,9 @@ export default function RequestServicePage() {
 
           <div className="flex justify-end pt-2">
             <button type="submit" disabled={loading}
-              className="flex items-center gap-2 bg-[#00f2ff] text-[#002022] font-bold text-xs uppercase tracking-widest px-8 py-3 rounded transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_24px_rgba(0,242,255,0.6)]"
+              className="flex items-center gap-2 bg-[#3f6b4f] text-[#ffffff] font-bold text-xs uppercase tracking-widest px-8 py-3 rounded transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-[0_0_24px_rgba(63,107,79,0.6)]"
               style={{ fontFamily: "JetBrains Mono, monospace" }}>
-              <span className="material-symbols-outlined text-base">terminal</span>
+              
               {loading ? "TRANSMITTING..." : "EXECUTE REQUEST"}
             </button>
           </div>

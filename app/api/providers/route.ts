@@ -1,7 +1,10 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { adminDenied, isAdminAuthorized } from "@/lib/security";
 import { prisma } from "@/lib/prisma";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  // Contains customer names/phones/descriptions — admin only (see lib/security).
+  if (!isAdminAuthorized(req)) return adminDenied();
   const providers = await prisma.provider.findMany({
     orderBy: { id: "asc" },
     include: {

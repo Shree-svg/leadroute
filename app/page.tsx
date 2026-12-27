@@ -1,29 +1,39 @@
 import Link from "next/link";
+import AllocationSimulator from "./AllocationSimulator";
 
 export default function Home() {
   return (
-    <div className="min-h-[80vh] flex items-center justify-center p-6 relative z-10">
-      <div className="text-center max-w-xl fade-in">
-        <p className="text-xs font-mono text-[#00f2ff] tracking-[0.3em] uppercase mb-4 opacity-70">
-          &gt; system_ready // v2.0.30-stable
+    <div className="p-6 md:p-12 relative z-10">
+      <div className="max-w-4xl mx-auto fade-in">
+        <div className="hero-band p-6 md:p-8 mb-8">
+        <p className="text-sm font-bold text-[#1f5c39] mb-2">
+          Lead distribution for service providers
         </p>
-        <h1 className="text-5xl font-black uppercase tracking-tight text-[#e1fdff] mb-2 glitch" data-text="PROWIDER">
-          PROWIDER
+        <h1 className="text-5xl font-extrabold tracking-tight text-[#23281f] mb-3">
+          LeadRoute
         </h1>
-        <p className="text-[#b9cacb] font-mono text-sm mb-10">
-          Mini Lead Distribution System — routes customer enquiries to the right providers, fairly and in real time.
+        <p className="text-[#5c6656] text-base mb-10">
+          Customer enquiries are assigned to three providers each, in turn, within their monthly quotas.
         </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href="/request-service" className="bg-[#00f2ff] text-[#002022] font-bold px-6 py-3 rounded font-mono text-sm uppercase tracking-widest hover:shadow-[0_0_24px_rgba(0,242,255,0.6)] transition-all active:scale-95">
-            ⌨ Deploy Request
+        <div className="flex flex-col sm:flex-row gap-3">
+          <Link href="/request-service" className="bg-[#2e7d4f] text-[#ffffff] font-bold px-6 py-3 rounded text-sm transition-colors">
+            Request a service
           </Link>
-          <Link href="/dashboard" className="border border-[#e1fdff]/30 text-[#e1fdff] font-bold px-6 py-3 rounded font-mono text-sm uppercase tracking-widest hover:border-[#00f2ff] hover:shadow-[0_0_14px_rgba(0,242,255,0.3)] transition-all active:scale-95">
-            ⚡ Provider Dashboard
+          <Link href="/dashboard" className="border border-[#b7bda9] bg-[#f4f9ec] text-[#1e3a2a] font-semibold px-6 py-3 rounded text-sm transition-colors">
+            Provider dashboard
           </Link>
-          <Link href="/test-tools" className="border border-[#ffb300]/40 text-[#ffb300] font-bold px-6 py-3 rounded font-mono text-sm uppercase tracking-widest hover:shadow-[0_0_14px_rgba(255,179,0,0.3)] transition-all active:scale-95">
-            ⚙ Test Tools
+          <Link href="/test-tools" className="border border-[#b7bda9] text-[#3d4636] font-bold px-6 py-3 rounded text-sm transition-colors">
+            Test tools
           </Link>
         </div>
+        </div>
+        <AllocationSimulator />
+        <dl className="mt-10 border-t-2 border-[#2e7d4f]">
+          <div className="flex justify-between gap-6 py-3 border-b border-[#d6d9ce]"><dt className="font-semibold">Providers per enquiry</dt><dd>3</dd></div>
+          <div className="flex justify-between gap-6 py-3 border-b border-[#d6d9ce]"><dt className="font-semibold">Monthly quota</dt><dd>10 leads per provider</dd></div>
+          <div className="flex justify-between gap-6 py-3 border-b border-[#d6d9ce]"><dt className="font-semibold">Allocation</dt><dd className="text-right">Round-robin, with mandatory providers per service</dd></div>
+          <div className="flex justify-between gap-6 py-3 border-b border-[#d6d9ce]"><dt className="font-semibold">Duplicates</dt><dd className="text-right">Same phone and service is rejected</dd></div>
+        </dl>
       </div>
     </div>
   );

@@ -3,39 +3,36 @@ import "./globals.css";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Prowider — Mini Lead Distribution System",
+  title: "LeadRoute — lead distribution for service providers",
   description: "Lead generation and distribution platform",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
       </head>
       <body style={{minHeight:"100vh",display:"flex",flexDirection:"column"}}>
 
-        <div className="scanline" aria-hidden="true" />
-
-        <nav className="topnav flex justify-between items-center px-8 bg-[#0d1321]/80 backdrop-blur-md border-b border-white/10 shadow-[0_0_20px_rgba(0,242,255,0.08)]">
+        
+        <nav className="topnav flex justify-between items-center px-8 bg-white border-b-2 border-[#23281f]">
           <div style={{display:"flex",alignItems:"center",gap:"2rem"}}>
-            <Link href="/" style={{fontWeight:900,letterSpacing:"-0.04em",color:"#00f2ff",textTransform:"uppercase",fontSize:"1.25rem",textShadow:"0 0 10px rgba(0,242,255,0.5)",textDecoration:"none"}}>
-              PROWIDER
+            <Link href="/" style={{fontWeight:800,letterSpacing:"-0.02em",color:"#23281f",fontSize:"1.25rem",textDecoration:"none"}}>
+              LeadRoute
             </Link>
             <div style={{display:"flex",gap:"0.25rem"}}>
-              <Link href="/dashboard"       style={{color:"#b9cacb",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",fontSize:"0.875rem",fontFamily:"JetBrains Mono,monospace",textDecoration:"none"}}>Dashboard</Link>
-              <Link href="/test-tools"      style={{color:"#b9cacb",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",fontSize:"0.875rem",fontFamily:"JetBrains Mono,monospace",textDecoration:"none"}}>Test Tools</Link>
-              <Link href="/request-service" style={{color:"#b9cacb",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",fontSize:"0.875rem",fontFamily:"JetBrains Mono,monospace",textDecoration:"none"}}>Services</Link>
+              <Link href="/dashboard"       style={{color:"#3d4636",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",fontSize:"0.875rem",fontFamily:"inherit",textDecoration:"none"}}>Dashboard</Link>
+              <Link href="/test-tools"      style={{color:"#3d4636",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",fontSize:"0.875rem",fontFamily:"inherit",textDecoration:"none"}}>Test Tools</Link>
+              <Link href="/request-service" style={{color:"#3d4636",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",fontSize:"0.875rem",fontFamily:"inherit",textDecoration:"none"}}>Services</Link>
             </div>
           </div>
           <div style={{display:"flex",alignItems:"center",gap:"0.75rem"}}>
-            <div style={{display:"flex",alignItems:"center",gap:"0.5rem",background:"#070e1b",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",border:"1px solid #3a494b"}}>
+            <div style={{display:"flex",alignItems:"center",gap:"0.5rem",background:"#fdf0d3",padding:"0.375rem 0.75rem",borderRadius:"0.25rem",border:"1px solid #d6d9ce"}}>
               <div className="glow-orb-green" />
-              <span style={{fontSize:"0.7rem",fontFamily:"JetBrains Mono,monospace",color:"#dce2f5",letterSpacing:"0.1em"}}>SYSTEM LIVE</span>
+              <span style={{fontSize:"0.8rem",color:"#3d4636"}}>Live</span>
             </div>
-            <Link href="/request-service" style={{background:"#00f2ff",color:"#002022",fontWeight:700,fontSize:"0.7rem",fontFamily:"JetBrains Mono,monospace",padding:"0.5rem 1rem",borderRadius:"0.25rem",textDecoration:"none",letterSpacing:"0.08em",textTransform:"uppercase"}}>
-              + Deploy
+            <Link href="/request-service" style={{background:"#2e7d4f",color:"#ffffff",fontWeight:600,fontSize:"0.875rem",padding:"0.5rem 1rem",borderRadius:"0.25rem",textDecoration:"none"}}>
+              Request a service
             </Link>
           </div>
         </nav>

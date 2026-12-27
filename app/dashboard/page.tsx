@@ -12,9 +12,10 @@ export default function DashboardPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const fetchProviders = useCallback(async () => {
     try {
-      const res = await fetch("/api/providers");
+      const token = localStorage.getItem("leadroute_admin_token");
+      const res = await fetch("/api/providers", token ? { headers: { "x-admin-token": token } } : undefined);
       const data = await res.json();
-      setProviders(data);
+      setProviders(Array.isArray(data) ? data : []);
       setLastUpdated(new Date().toLocaleTimeString());
       setFlash(true);
       setTimeout(() => setFlash(false), 800);
@@ -39,7 +40,7 @@ export default function DashboardPage() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const bw = canvas.width / NUM - 3;
       const grad = ctx.createLinearGradient(0, canvas.height, 0, 0);
-      grad.addColorStop(0, "#00f2ff"); grad.addColorStop(1, "#ffabf3");
+      grad.addColorStop(0, "#3f6b4f"); grad.addColorStop(1, "#6b705c");
       for (let i = 0; i < NUM; i++) {
         const noise = (Math.random() - 0.5) * 0.25;
         let val = Math.sin(t * 0.05 + i * 0.3) * 0.5 + 0.5;
@@ -47,7 +48,7 @@ export default function DashboardPage() {
         if (Math.random() > 0.96) val += 0.25;
         val = Math.max(0.05, Math.min(0.95, val));
         const bh = val * canvas.height; const x = i * (canvas.width / NUM) + 1.5;
-        ctx.fillStyle = grad; ctx.shadowBlur = 12; ctx.shadowColor = "#00f2ff";
+        ctx.fillStyle = grad; ctx.shadowBlur = 12; ctx.shadowColor = "#3f6b4f";
         ctx.fillRect(x, canvas.height - bh, bw, bh);
         ctx.fillStyle = "#fff"; ctx.shadowColor = "#fff";
         ctx.fillRect(x, canvas.height - bh - 3, bw, 2);
@@ -63,7 +64,7 @@ export default function DashboardPage() {
   const allRows = providers.flatMap(p => p.leads.map(l => ({ ...l, providerName: p.name, remainingQuota: p.remainingQuota }))).sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   if (loading) return (
     <div className="min-h-[calc(100vh-64px)] flex items-center justify-center">
-      <p className="font-mono text-[#00f2ff] text-sm tracking-widest animate-pulse">LOADING SYSTEM DATA...</p>
+      <p className="font-mono text-[#3f6b4f] text-sm tracking-widest animate-pulse">LOADING SYSTEM DATA...</p>
     </div>
   );
   return (
@@ -72,40 +73,40 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8 fade-in">
           <div className="glass-panel rounded-xl p-5 md:p-6 flex flex-col gap-3">
             <div className="flex justify-between items-center">
-              <span className="text-[#b9cacb] text-xs font-mono tracking-widest uppercase">Quota Remaining</span>
-              <span className="material-symbols-outlined text-[#ffabf3] text-xl">pie_chart</span>
+              <span className="text-[#5c6656] text-xs font-mono tracking-widest uppercase">Quota Remaining</span>
+              
             </div>
-            <div className={`text-4xl md:text-5xl font-black font-mono text-[#e1fdff] transition-all duration-300 ${flash ? "text-[#00f2ff]" : ""}`}>{totalQuota.toLocaleString()}</div>
-            <div className="prog-track h-1"><div className="prog-fill bg-[#00f2ff]" style={{ width: `${Math.min(100, providers.length > 0 ? (totalQuota / (providers.length * 10)) * 100 : 0)}%` }} /></div>
-            <p className="text-[#849495] font-mono text-xs">across {providers.length} providers</p>
+            <div className={`text-4xl md:text-5xl font-black font-mono text-[#23281f] transition-all duration-300 ${flash ? "text-[#3f6b4f]" : ""}`}>{totalQuota.toLocaleString()}</div>
+            <div className="prog-track h-1"><div className="prog-fill bg-[#3f6b4f]" style={{ width: `${Math.min(100, providers.length > 0 ? (totalQuota / (providers.length * 10)) * 100 : 0)}%` }} /></div>
+            <p className="text-[#7a8272] font-mono text-xs">across {providers.length} providers</p>
           </div>
           <div className="glass-panel rounded-xl p-5 md:p-6 flex flex-col gap-3 fade-in-1">
             <div className="flex justify-between items-center">
-              <span className="text-[#b9cacb] text-xs font-mono tracking-widest uppercase">Leads Received</span>
-              <span className="material-symbols-outlined text-[#00f2ff] text-xl">download</span>
+              <span className="text-[#5c6656] text-xs font-mono tracking-widest uppercase">Leads Received</span>
+              
             </div>
-            <div className={`text-4xl md:text-5xl font-black font-mono text-[#dce2f5] transition-all duration-300 ${flash ? "text-[#00ff88]" : ""}`}>{totalLeads.toLocaleString()}</div>
-            <p className="text-[#ffabf3] font-mono text-xs">+{providers.filter(p => p.leadsCount > 0).length} active nodes</p>
+            <div className={`text-4xl md:text-5xl font-black font-mono text-[#23281f] transition-all duration-300 ${flash ? "text-[#2e7d4f]" : ""}`}>{totalLeads.toLocaleString()}</div>
+            <p className="text-[#6b705c] font-mono text-xs">+{providers.filter(p => p.leadsCount > 0).length} active nodes</p>
           </div>
           <div className="glass-panel rounded-xl p-5 md:p-6 flex flex-col gap-3 fade-in-2">
             <div className="flex justify-between items-center">
-              <span className="text-[#b9cacb] text-xs font-mono tracking-widest uppercase">Assignments</span>
-              <span className="material-symbols-outlined text-[#00f2ff] text-xl">check_circle</span>
+              <span className="text-[#5c6656] text-xs font-mono tracking-widest uppercase">Assignments</span>
+              
             </div>
-            <div className="text-4xl md:text-5xl font-black font-mono text-[#dce2f5]">{totalAssigned.toLocaleString()}</div>
-            <p className="text-[#b9cacb] font-mono text-xs">{totalLeads > 0 ? ((totalAssigned / (totalLeads * 3)) * 100).toFixed(1) : "0.0"}% fill rate</p>
+            <div className="text-4xl md:text-5xl font-black font-mono text-[#23281f]">{totalAssigned.toLocaleString()}</div>
+            <p className="text-[#5c6656] font-mono text-xs">{totalLeads > 0 ? ((totalAssigned / (totalLeads * 3)) * 100).toFixed(1) : "0.0"}% fill rate</p>
           </div>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 md:mb-8 fade-in-1">
           {providers.map(p => (
             <div key={p.id} className="glass-panel rounded-lg p-3 cursor-pointer transition-all" onClick={() => setExpanded(prev => ({ ...prev, [p.id]: !prev[p.id] }))}>
-              <p className="text-xs font-mono text-[#b9cacb] uppercase tracking-widest mb-1">{p.name}</p>
-              <p className={`text-2xl font-black font-mono ${p.leadsCount > 0 ? "text-[#00f2ff]" : "text-[#3a494b]"}`}>{p.leadsCount}</p>
-              <p className="text-xs text-[#849495] mb-1.5">leads received</p>
-              <div className="prog-track h-1 mb-1"><div className="prog-fill" style={{ width: `${Math.min(100, (p.leadsCount / p.monthlyQuota) * 100)}%`, background: p.remainingQuota <= 3 ? "#ff1744" : "#00f2ff" }} /></div>
+              <p className="text-xs font-mono text-[#5c6656] uppercase tracking-widest mb-1">{p.name}</p>
+              <p className={`text-2xl font-black font-mono ${p.leadsCount > 0 ? "text-[#3f6b4f]" : "text-[#c9cec0]"}`}>{p.leadsCount}</p>
+              <p className="text-xs text-[#7a8272] mb-1.5">leads received</p>
+              <div className="prog-track h-1 mb-1"><div className="prog-fill" style={{ width: `${Math.min(100, (p.leadsCount / p.monthlyQuota) * 100)}%`, background: p.remainingQuota <= 3 ? "#b3261e" : "#3f6b4f" }} /></div>
               <div className="flex justify-between text-xs font-mono">
-                <span className="text-[#849495]">{p.leadsCount}/{p.monthlyQuota}</span>
-                <span className={p.remainingQuota > 3 ? "text-[#00ff88]" : "text-[#ff1744]"}>{p.remainingQuota} left</span>
+                <span className="text-[#7a8272]">{p.leadsCount}/{p.monthlyQuota}</span>
+                <span className={p.remainingQuota > 3 ? "text-[#2e7d4f]" : "text-[#b3261e]"}>{p.remainingQuota} left</span>
               </div>
             </div>
           ))}
@@ -113,14 +114,14 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 fade-in-2">
           <div className="lg:col-span-2 glass-panel rounded-xl p-4 md:p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-[#00f2ff] font-bold text-base glitch" data-text="Recent Routing Activity">Recent Routing Activity</h3>
-              <Link href="/request-service" className="text-xs font-mono text-[#00f2ff] border border-[#00f2ff]/30 px-3 py-1.5 rounded hover:bg-[#00f2ff]/10 transition-colors">+ New Lead</Link>
+              <h3 className="text-[#3f6b4f] font-bold text-base">Recent Routing Activity</h3>
+              <Link href="/request-service" className="text-xs font-mono text-[#3f6b4f] border border-[#3f6b4f]/30 px-3 py-1.5 rounded hover:bg-[#3f6b4f]/10 transition-colors">+ New Lead</Link>
             </div>
-            {lastUpdated && <p className="text-xs font-mono text-[#849495]">Last sync: {lastUpdated}</p>}
+            {lastUpdated && <p className="text-xs font-mono text-[#7a8272]">Last sync: {lastUpdated}</p>}
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-white/10 text-[#b9cacb] text-xs font-mono tracking-widest uppercase">
+                  <tr className="border-b border-[#d6d9ce] text-[#5c6656] text-xs font-mono tracking-widest uppercase">
                     <th className="py-2 px-2 font-normal">Lead ID</th>
                     <th className="py-2 px-2 font-normal">Customer</th>
                     <th className="py-2 px-2 font-normal hidden sm:table-cell">Service</th>
@@ -131,21 +132,21 @@ export default function DashboardPage() {
                 </thead>
                 <tbody className="font-mono text-xs">
                   {allRows.slice(0, 15).map((row, i) => (
-                    <tr key={row.assignmentId} className={`border-b border-white/5 hover:bg-[#232a38]/50 transition-colors ${i % 2 === 1 ? "bg-white/[0.015]" : ""}`}>
-                      <td className="py-2 px-2 text-[#00f2ff]">L-{String(row.leadId).padStart(5, "0")}</td>
-                      <td className="py-2 px-2 text-[#dce2f5]">{row.customerName}</td>
-                      <td className="py-2 px-2 text-[#b9cacb] hidden sm:table-cell">{row.service}</td>
-                      <td className="py-2 px-2 text-[#dce2f5]">{row.providerName}</td>
-                      <td className="py-2 px-2 text-[#849495] hidden md:table-cell">{new Date(row.createdAt).toLocaleTimeString()}</td>
-                      <td className="py-2 px-2"><span className="flex items-center gap-1"><div className="glow-orb-green" style={{ width: 7, height: 7 }} /><span className="text-[#00ff88]">DELIVERED</span></span></td>
+                    <tr key={row.assignmentId} className={`border-b border-white/5 hover:bg-[#ffffff]/50 transition-colors ${i % 2 === 1 ? "bg-white/[0.015]" : ""}`}>
+                      <td className="py-2 px-2 text-[#3f6b4f]">L-{String(row.leadId).padStart(5, "0")}</td>
+                      <td className="py-2 px-2 text-[#23281f]">{row.customerName}</td>
+                      <td className="py-2 px-2 text-[#5c6656] hidden sm:table-cell">{row.service}</td>
+                      <td className="py-2 px-2 text-[#23281f]">{row.providerName}</td>
+                      <td className="py-2 px-2 text-[#7a8272] hidden md:table-cell">{new Date(row.createdAt).toLocaleTimeString()}</td>
+                      <td className="py-2 px-2"><span className="flex items-center gap-1"><div className="glow-orb-green" style={{ width: 7, height: 7 }} /><span className="text-[#2e7d4f]">DELIVERED</span></span></td>
                     </tr>
                   ))}
                   {allRows.length === 0 && (
                     <tr><td colSpan={6} className="py-8 text-center font-mono text-xs">
-                      <div className="flex flex-col items-center gap-3 text-[#849495]">
-                        <span className="material-symbols-outlined text-2xl text-[#3a494b]">inbox</span>
+                      <div className="flex flex-col items-center gap-3 text-[#7a8272]">
+                        
                         No routing activity yet.{" "}
-                        <Link href="/request-service" className="text-[#00f2ff] hover:underline">Submit a lead to begin →</Link>
+                        <Link href="/request-service" className="text-[#3f6b4f] hover:underline">Submit a lead to begin →</Link>
                       </div>
                     </td></tr>
                   )}
@@ -153,31 +154,31 @@ export default function DashboardPage() {
               </table>
             </div>
             {providers.filter(p => p.leads.length > 0 && expanded[p.id]).map(p => (
-              <div key={p.id} className="border border-white/10 rounded-lg overflow-hidden mt-2">
-                <div className="px-4 py-2 bg-[#19202d] flex justify-between items-center">
-                  <span className="font-mono text-xs text-[#00f2ff] uppercase">{p.name} — {p.leads.length} lead{p.leads.length !== 1 ? "s" : ""}</span>
-                  <button onClick={() => setExpanded(prev => ({ ...prev, [p.id]: false }))} className="text-[#849495] hover:text-[#e1fdff]"><span className="material-symbols-outlined text-base">close</span></button>
+              <div key={p.id} className="border border-[#d6d9ce] rounded-lg overflow-hidden mt-2">
+                <div className="px-4 py-2 bg-[#ffffff] flex justify-between items-center">
+                  <span className="font-mono text-xs text-[#3f6b4f] uppercase">{p.name} — {p.leads.length} lead{p.leads.length !== 1 ? "s" : ""}</span>
+                  <button onClick={() => setExpanded(prev => ({ ...prev, [p.id]: false }))} className="text-[#7a8272] hover:text-[#23281f]"></button>
                 </div>
                 {p.leads.map(l => (
                   <div key={l.assignmentId} className="px-4 py-2 border-t border-white/5 font-mono text-xs grid grid-cols-1 sm:grid-cols-3 gap-1">
-                    <span className="text-[#dce2f5]">{l.customerName}</span>
-                    <span className="text-[#849495]">{l.phone} · {l.city}</span>
-                    <span className="text-[#b9cacb] truncate">{l.description}</span>
+                    <span className="text-[#23281f]">{l.customerName}</span>
+                    <span className="text-[#7a8272]">{l.phone} · {l.city}</span>
+                    <span className="text-[#5c6656] truncate">{l.description}</span>
                   </div>
                 ))}
               </div>
             ))}
           </div>
           <div className="glass-panel rounded-xl p-4 md:p-6 flex flex-col gap-4">
-            <h3 className="text-[#00f2ff] font-bold text-base glitch" data-text="Network Resonance">Network Resonance</h3>
+            <h3 className="text-[#3f6b4f] font-bold text-base">Provider load</h3>
             <div className="flex-1 relative rounded overflow-hidden min-h-[180px] md:min-h-[200px]">
               <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
             </div>
             <div className="grid grid-cols-2 gap-2">
               {providers.slice(0, 4).map(p => (
-                <div key={p.id} className="bg-[#070e1b] rounded p-2 border border-white/5">
-                  <p className="text-xs font-mono text-[#849495]">{p.name}</p>
-                  <p className="text-sm font-bold font-mono"><span className={p.leadsCount > 0 ? "text-[#00f2ff]" : "text-[#3a494b]"}>{p.leadsCount}</span><span className="text-[#3a494b]">/{p.monthlyQuota}</span></p>
+                <div key={p.id} className="bg-[#eef0e8] rounded p-2 border border-white/5">
+                  <p className="text-xs font-mono text-[#7a8272]">{p.name}</p>
+                  <p className="text-sm font-bold font-mono"><span className={p.leadsCount > 0 ? "text-[#3f6b4f]" : "text-[#c9cec0]"}>{p.leadsCount}</span><span className="text-[#c9cec0]">/{p.monthlyQuota}</span></p>
                 </div>
               ))}
             </div>

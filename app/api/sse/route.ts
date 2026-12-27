@@ -4,7 +4,14 @@ import { onLeadUpdate } from "@/lib/events";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
+let activeConnections = 0;
+const MAX_CONNECTIONS = 50;
+
 export async function GET(req: NextRequest) {
+  if (activeConnections >= MAX_CONNECTIONS) {
+    return new Response("Too many connections", { status: 429 });
+  }
+  activeConnections += 1;
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({
@@ -22,6 +29,7 @@ export async function GET(req: NextRequest) {
 
       // Clean up when client closes the connection
       req.signal.addEventListener("abort", () => {
+        activeConnections = Math.max(0, activeConnections - 1);
         unsubscribe();
         try {
           controller.close();

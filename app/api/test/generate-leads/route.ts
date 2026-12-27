@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { adminDenied, isAdminAuthorized, rateLimited, tooManyRequests } from "@/lib/security";
 import { prisma } from "@/lib/prisma";
 import { assignLeadToProviders } from "@/lib/allocation";
 import { emitLeadUpdate } from "@/lib/events";
@@ -10,7 +11,10 @@ const NAMES = ["Alice", "Bob", "Carol", "Dave", "Eve", "Frank", "Grace", "Heidi"
  * POST /api/test/generate-leads
  * Generates 10 leads simultaneously to test concurrency handling.
  */
-export async function POST() {
+export async function POST(req: NextRequest) {
+  // Test-data generator: admin only, never public in production.
+  if (!isAdminAuthorized(req)) return adminDenied();
+  if (rateLimited(req, "gen-leads", 10, 60_000)) return tooManyRequests();
   try {
     const services = await prisma.service.findMany({ select: { id: true } });
     if (services.length === 0) {
